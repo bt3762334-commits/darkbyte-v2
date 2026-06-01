@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DarkByte V2</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron', sans-serif;
+}
+
+body{
+background:#05010a;
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ===== */
+.background{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background: radial-gradient(circle at top, #6a00ff33, transparent),
+radial-gradient(circle at bottom, #00e5ff22, transparent);
+z-index:-2;
+}
+
+.particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* ===== HERO ===== */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.logo{
+width:140px;
+height:140px;
+border-radius:50%;
+border:3px solid #00e5ff;
+box-shadow:0 0 25px #6a00ff;
+object-fit:cover;
+transition:0.3s;
+}
+
+.logo:hover{
+transform:scale(1.1) rotate(5deg);
+}
+
+h1{
+font-size:60px;
+color:#00e5ff;
+text-shadow:0 0 20px #6a00ff;
+}
+
+h2{
+font-weight:400;
+color:#aaa;
+margin-top:10px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+cursor:pointer;
+background:linear-gradient(90deg,#6a00ff,#00e5ff);
+color:white;
+border-radius:8px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00e5ff;
+}
+
+/* ===== SECTIONS ===== */
+section{
+padding:80px 10%;
+}
+
+.title{
+font-size:30px;
+margin-bottom:20px;
+color:#00e5ff;
+}
+
+/* ===== ABOUT ===== */
+.about{
+display:flex;
+gap:40px;
+align-items:center;
+}
+
+.about img{
+width:250px;
+border-radius:20px;
+box-shadow:0 0 20px #6a00ff;
+}
+
+/* ===== SKILLS ===== */
+.skill{
+margin:10px 0;
+}
+
+.bar{
+width:100%;
+height:10px;
+background:#111;
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#6a00ff,#00e5ff);
+}
+
+/* ===== CERTIFICATES ===== */
+.certs{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.certs img{
+width:100%;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px #6a00ff55;
+}
+
+.certs img:hover{
+transform:scale(1.05);
+}
+
+/* ===== CONTACT ===== */
+.contact{
+text-align:center;
+}
+
+.icons a{
+margin:10px;
+color:#00e5ff;
+font-size:20px;
+text-decoration:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+border-top:1px solid #111;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- HERO -->
+<div class="hero">
+
+<img src="images/photo5.jpeg" class="logo"/>
+
+<h1>DarkByte</h1>
+<h2>Code Beyond Reality</h2>
+
+<button class="btn" onclick="copyPhone()">📋 Copy Phone Number</button>
+
+</div>
+
+<!-- ABOUT -->
+<section>
+<h2 class="title">About Me</h2>
+
+<div class="about">
+<img src="images/photo5.jpeg"/>
+
+<div>
+<p>👨‍💻 Basem Taha</p>
+<p>Software Engineer</p>
+<p>Founder of DarkByte</p>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section>
+<h2 class="title">Skills</h2>
+
+<div class="skill">HTML
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+</div>
+
+<div class="skill">CSS
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">Python
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">Django
+<div class="bar"><div class="fill" style="width:85%"></div></div>
+</div>
+
+<div class="skill">JavaScript
+<div class="bar"><div class="fill" style="width:80%"></div></div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section>
+<h2 class="title">Certificates</h2>
+
+<div class="certs">
+<img src="images/photo3.jpeg" onclick="openImg(this.src)">
+<img src="images/photo4.jpeg" onclick="openImg(this.src)">
+<img src="images/photo2.jpeg" onclick="openImg(this.src)">
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2 class="title">Contact</h2>
+
+<p id="phone">📞 01091291823</p>
+
+<div class="icons">
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">WhatsApp</a>
+<a href="#">GitHub</a>
+</div>
+</section>
+
+<footer>
+Designed & Developed By Basem Taha — Founder of DarkByte
+</footer>
+
+<script>
+function copyPhone(){
+navigator.clipboard.writeText("01091291823");
+alert("Number Copied Successfully 🔥");
+}
+
+function openImg(src){
+window.open(src, "_blank");
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DarkByte V2</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron', sans-serif;
+}
+
+body{
+background:#05010a;
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ===== */
+.background{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background: radial-gradient(circle at top, #6a00ff33, transparent),
+radial-gradient(circle at bottom, #00e5ff22, transparent);
+z-index:-2;
+}
+
+.particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* ===== HERO ===== */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.logo{
+width:140px;
+height:140px;
+border-radius:50%;
+border:3px solid #00e5ff;
+box-shadow:0 0 25px #6a00ff;
+object-fit:cover;
+transition:0.3s;
+}
+
+.logo:hover{
+transform:scale(1.1) rotate(5deg);
+}
+
+h1{
+font-size:60px;
+color:#00e5ff;
+text-shadow:0 0 20px #6a00ff;
+}
+
+h2{
+font-weight:400;
+color:#aaa;
+margin-top:10px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+cursor:pointer;
+background:linear-gradient(90deg,#6a00ff,#00e5ff);
+color:white;
+border-radius:8px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00e5ff;
+}
+
+/* ===== SECTIONS ===== */
+section{
+padding:80px 10%;
+}
+
+.title{
+font-size:30px;
+margin-bottom:20px;
+color:#00e5ff;
+}
+
+/* ===== ABOUT ===== */
+.about{
+display:flex;
+gap:40px;
+align-items:center;
+}
+
+.about img{
+width:250px;
+border-radius:20px;
+box-shadow:0 0 20px #6a00ff;
+}
+
+/* ===== SKILLS ===== */
+.skill{
+margin:10px 0;
+}
+
+.bar{
+width:100%;
+height:10px;
+background:#111;
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#6a00ff,#00e5ff);
+}
+
+/* ===== CERTIFICATES ===== */
+.certs{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.certs img{
+width:100%;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px #6a00ff55;
+}
+
+.certs img:hover{
+transform:scale(1.05);
+}
+
+/* ===== CONTACT ===== */
+.contact{
+text-align:center;
+}
+
+.icons a{
+margin:10px;
+color:#00e5ff;
+font-size:20px;
+text-decoration:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+border-top:1px solid #111;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- HERO -->
+<div class="hero">
+
+<img src="images/photo5.jpeg" class="logo"/>
+
+<h1>DarkByte</h1>
+<h2>Code Beyond Reality</h2>
+
+<button class="btn" onclick="copyPhone()">📋 Copy Phone Number</button>
+
+</div>
+
+<!-- ABOUT -->
+<section>
+<h2 class="title">About Me</h2>
+
+<div class="about">
+<img src="images/photo5.jpeg"/>
+
+<div>
+<p>👨‍💻 Basem Taha</p>
+<p>Software Engineer</p>
+<p>Founder of DarkByte</p>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section>
+<h2 class="title">Skills</h2>
+
+<div class="skill">HTML
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+</div>
+
+<div class="skill">CSS
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">Python
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">Django
+<div class="bar"><div class="fill" style="width:85%"></div></div>
+</div>
+
+<div class="skill">JavaScript
+<div class="bar"><div class="fill" style="width:80%"></div></div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section>
+<h2 class="title">Certificates</h2>
+
+<div class="certs">
+<img src="images/photo3.jpeg" onclick="openImg(this.src)">
+<img src="images/photo4.jpeg" onclick="openImg(this.src)">
+<img src="images/photo2.jpeg" onclick="openImg(this.src)">
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2 class="title">Contact</h2>
+
+<p id="phone">📞 01091291823</p>
+
+<div class="icons">
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">WhatsApp</a>
+<a href="#">GitHub</a>
+</div>
+</section>
+
+<footer>
+Designed & Developed By Basem Taha — Founder of DarkByte
+</footer>
+
+<script>
+function copyPhone(){
+navigator.clipboard.writeText("01091291823");
+alert("Number Copied Successfully 🔥");
+}
+
+function openImg(src){
+window.open(src, "_blank");
+}
+</script>
+
+</body>
+</html>
